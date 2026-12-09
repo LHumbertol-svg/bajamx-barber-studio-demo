@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Propuesta conceptual de sitio web para BajaMx Barber Studio en Zona Río, Tijuana.">
+  <title>BajaMx Barber Studio | Tijuana</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #090b0d;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 10, 12, 0.96);
+      border-bottom: 1px solid #22282d;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-content {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #e0b04b;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: #d5d8da;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #e0b04b;
+    }
+
+    .nav-button {
+      background: #e0b04b;
+      color: #090b0d !important;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 28%, rgba(224,176,75,0.20), transparent 32%),
+        radial-gradient(circle at 20% 90%, rgba(73,117,143,0.15), transparent 30%),
+        linear-gradient(135deg, #080a0c 0%, #10151a 55%, #17130b 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgba(224,176,75,0.14);
+      border-radius: 50%;
+      right: -120px;
+      top: 80px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 95px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #e0b04b;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.6rem);
+      line-height: 0.94;
+      letter-spacing: -4px;
+      margin-bottom: 26px;
+    }
+
+    h1 span {
+      color: #e0b04b;
+    }
+
+    .hero p {
+      max-width: 670px;
+      color: #b9bec2;
+      font-size: 1.1rem;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 9px;
+      font-weight: 800;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #e0b04b;
+      color: #080a0c;
+    }
+
+    .btn-primary:hover {
+      background: #f0c361;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid #343a40;
+      background: #111519;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      border-color: #e0b04b;
+      color: #e0b04b;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 45px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      margin-bottom: 15px;
+    }
+
+    .section-header p {
+      color: #9fa6aa;
+    }
+
+    .services {
+      background: #0e1114;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: #14181c;
+      border: 1px solid #252b30;
+      border-radius: 15px;
+      padding: 27px 23px;
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: #6f5928;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .service-number {
+      color: #e0b04b;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    .price {
+      color: #e0b04b;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 11px;
+    }
+
+    .service-card p {
+      color: #9da4a8;
+      font-size: 0.93rem;
+      flex: 1;
+    }
+
+    .duration {
+      margin-top: 20px;
+      color: #737c81;
+      font-size: 0.83rem;
+    }
+
+    .premium {
+      background:
+        linear-gradient(135deg, #17140d, #111519);
+      border-color: #5a4824;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .experience-visual {
+      min-height: 450px;
+      background:
+        linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.72)),
+        radial-gradient(circle at 25% 20%, #42371f 0%, #16191c 45%, #090b0d 100%);
+      border: 1px solid #2d3135;
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-visual::before,
+    .experience-visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(224,176,75,0.17);
+      border-radius: 50%;
+    }
+
+    .experience-visual::before {
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: -70px;
+    }
+
+    .experience-visual::after {
+      width: 180px;
+      height: 180px;
+      left: -60px;
+      bottom: 50px;
+    }
+
+    .visual-label {
+      position: relative;
+      z-index: 2;
+    }
+
+    .visual-label strong {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .visual-label span {
+      color: #e0b04b;
+    }
+
+    .experience-copy h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+
+    .experience-copy p {
+      color: #a8afb3;
+      margin-bottom: 17px;
+    }
+
+    .points {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .point {
+      display: flex;
+      gap: 12px;
+      color: #d5d9db;
+    }
+
+    .point b {
+      color: #e0b04b;
+    }
+
+    .cta {
+      background:
+        linear-gradient(120deg, #18140c, #090b0d 70%);
+      border-top: 1px solid #342b19;
+      border-bottom: 1px solid #342b19;
+    }
+
+    .cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      max-width: 650px;
+    }
+
+    .cta-box p {
+      color: #aaa;
+      margin-top: 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: #121619;
+      border: 1px solid #272d31;
+      border-radius: 15px;
+      padding: 30px;
+    }
+
+    .contact-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 22px;
+    }
+
+    .contact-line {
+      margin-bottom: 21px;
+    }
+
+    .contact-line small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #737b80;
+      margin-bottom: 4px;
+    }
+
+    .contact-line span,
+    .contact-line a {
+      color: #f1f1f1;
+      font-size: 1.02rem;
+    }
+
+    .hours {
+      display: grid;
+      gap: 8px;
+      color: #abb1b5;
+    }
+
+    .notice {
+      margin-top: 30px;
+      background: #111519;
+      border-left: 3px solid #e0b04b;
+      padding: 18px 20px;
+      color: #aeb4b8;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid #24292d;
+      padding: 30px 0;
+      color: #747b80;
+      font-size: 0.84rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.nav-button) {
+        display: none;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .experience-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 68px 0;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .experience-visual {
+        min-height: 330px;
+      }
+
+      .nav-button {
+        padding: 10px 13px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-content">
+
+      <a class="logo" href="#inicio">
+        BAJA<span>MX</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+
+        <a
+          class="nav-button"
+          href="https://wa.me/5216647509075"
+          target="_blank"
+          rel="noopener noreferrer">
+          Agendar
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+
+        <span class="eyebrow">Barber Studio · Zona Río · Tijuana</span>
+
+        <h1>
+          Más que<br>
+          un corte.<br>
+          <span>Una experiencia.</span>
+        </h1>
+
+        <p>
+          Barbería, cuidado personal y bienestar masculino en un mismo espacio.
+          Descubre una experiencia pensada para renovar tu imagen y disfrutar
+          cada detalle de tu visita.
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/5216647509075"
+            target="_blank"
+            rel="noopener noreferrer">
+            Agendar por WhatsApp
+          </a>
+
+          <a class="btn btn-secondary" href="#servicios">
+            Ver servicios
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicios">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow">Servicios</span>
+
+          <h2>Cuidado masculino llevado a otro nivel.</h2>
+
+          <p>
+            Servicios de barbería y cuidado personal diseñados para combinar
+            estilo, relajación y atención al detalle.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-number">01</span>
+              <span class="price">$300</span>
+            </div>
+
+            <h3>Corte BajaMx</h3>
+
+            <p>
+              Corte personalizado según el rostro y tipo de cabello.
+              Incluye lavado, limpieza facial y masaje express.
+            </p>
+
+            <span class="duration">35 minutos</span>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-number">02</span>
+              <span class="price">$550</span>
+            </div>
+
+            <h3>Corte + Ritual Barba</h3>
+
+            <p>
+              Corte personalizado acompañado de ritual de barba con
+              toalla caliente, mascarillas, vapor y aceite.
+            </p>
+
+            <span class="duration">45 minutos</span>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-number">03</span>
+              <span class="price">$300</span>
+            </div>
+
+            <h3>Ritual Barba BajaMx</h3>
+
+            <p>
+              Toalla caliente, mascarilla hidratante, tratamiento de
+              puntos negros, vapor y aceite para barba y piel.
+            </p>
+
+            <span class="duration">20 minutos</span>
+          </article>
+
+          <article class="service-card premium">
+            <div class="service-top">
+              <span class="service-number">04</span>
+              <span class="price">$780</span>
+            </div>
+
+            <h3>El Ejecutivo</h3>
+
+            <p>
+              Corte, masaje capilar, mascarillas, depilación de nariz
+              y oídos y perfilado de cejas.
+            </p>
+
+            <span class="duration">90 minutos</span>
+          </article>
+
+          <article class="service-card premium">
+            <div class="service-top">
+              <span class="service-number">05</span>
+              <span class="price">$950</span>
+            </div>
+
+            <h3>Reset Imagen</h3>
+
+            <p>
+              Corte, ritual de barba, masaje capilar, depilación de nariz
+              y oídos y perfilado de cejas.
+            </p>
+
+            <span class="duration">100 minutos</span>
+          </article>
+
+          <article class="service-card premium">
+            <div class="service-top">
+              <span class="service-number">06</span>
+              <span class="price">$1,050</span>
+            </div>
+
+            <h3>Ritual de Luz</h3>
+
+            <p>
+              Experiencia completa con corte, ritual de barba, masaje capilar,
+              fototerapia LED, depilación y perfilado de cejas.
+            </p>
+
+            <span class="duration">120 minutos</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="container experience-grid">
+
+        <div class="experience-visual">
+          <div class="visual-label">
+            <strong>BAJA<span>MX</span></strong>
+            <p>Barber Studio · Zona Río · Tijuana</p>
+          </div>
+        </div>
+
+        <div class="experience-copy">
+
+          <span class="eyebrow">Experiencia BajaMx</span>
+
+          <h2>Barbería, imagen y bienestar.</h2>
+
+          <p>
+            BajaMx combina servicios tradicionales de barbería con tratamientos
+            orientados al cuidado personal masculino.
+          </p>
+
+          <p>
+            Mascarillas, aceites relajantes, fototerapia y servicios de barbería
+            forman parte de una experiencia diseñada para ir más allá del corte.
+          </p>
+
+          <div class="points">
+            <div class="point">
+              <b>✓</b>
+              <span>Cortes personalizados</span>
+            </div>
+
+            <div class="point">
+              <b>✓</b>
+              <span>Rituales de barba</span>
+            </div>
+
+            <div class="point">
+              <b>✓</b>
+              <span>Mascarillas y cuidado facial</span>
+            </div>
+
+            <div class="point">
+              <b>✓</b>
+              <span>Fototerapia LED</span>
+            </div>
+
+            <div class="point">
+              <b>✓</b>
+              <span>Estacionamiento disponible</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+
+      <div class="container cta-box">
+
+        <div>
+          <span class="eyebrow">Agenda tu visita</span>
+
+          <h2>Renueva tu imagen con BajaMx.</h2>
+
+          <p>
+            Comunícate directamente para consultar disponibilidad y reservar.
+          </p>
+        </div>
+
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/5216647509075"
+          target="_blank"
+          rel="noopener noreferrer">
+          Abrir WhatsApp
+        </a>
+
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow">Contacto</span>
+          <h2>Visita BajaMx Barber Studio.</h2>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-card">
+
+            <h3>BajaMx Barber Studio</h3>
+
+            <div class="contact-line">
+              <small>WhatsApp</small>
+              <a
+                href="https://wa.me/5216647509075"
+                target="_blank"
+                rel="noopener noreferrer">
+                664 750 9075
+              </a>
+            </div>
+
+            <div class="contact-line">
+              <small>Instagram</small>
+              <a
+                href="https://www.instagram.com/bajamxbarber"
+                target="_blank"
+                rel="noopener noreferrer">
+                @bajamxbarber
+              </a>
+            </div>
+
+            <div class="contact-line">
+              <small>Dirección</small>
+              <span>
+                Paseo de los Héroes 9415,
+                Zona Urbana Río Tijuana,
+                Tijuana, Baja California
+              </span>
+            </div>
+
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/5216647509075"
+              target="_blank"
+              rel="noopener noreferrer">
+              Contactar por WhatsApp
+            </a>
+
+          </div>
+
+          <div class="contact-card">
+
+            <h3>Horario</h3>
+
+            <div class="hours">
+              <span>Lunes: 09:00 – 19:00</span>
+              <span>Martes: 09:00 – 22:00</span>
+              <span>Miércoles: 09:00 – 22:00</span>
+              <span>Jueves: 09:00 – 22:00</span>
+              <span>Viernes: 09:00 – 22:00</span>
+              <span>Sábado: 09:00 – 20:00</span>
+              <span>Domingo: 10:00 – 19:00</span>
+            </div>
+
+            <a
+              class="btn btn-secondary"
+              style="margin-top:22px;"
+              href="https://www.google.com/maps/search/?api=1&query=BajaMx+Barber+Studio+Paseo+de+los+Heroes+9415+Tijuana"
+              target="_blank"
+              rel="noopener noreferrer">
+              Ver ubicación
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="notice">
+          Propuesta conceptual de sitio web creada con información pública.
+          Contenido, fotografías, promociones, precios y detalles finales
+          pueden adaptarse con la información oficial proporcionada por el negocio.
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span>BajaMx Barber Studio · Tijuana</span>
+      <span>Propuesta conceptual de sitio web · LH Web MX</span>
+    </div>
+  </footer>
+
+</body>
+</html>
